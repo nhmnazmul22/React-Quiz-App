@@ -1,0 +1,82 @@
+.progressBox {
+  min-width: 250px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3rem 0;
+  gap: 1rem;
+}
+
+.buttonBox .btn {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--white-color);
+  background: var(--blue-color);
+  padding: 1rem 2rem;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+  transition: background 0.3s ease-in-out;
+}
+.btn:hover {
+  background: var(--light-blue-color);
+}
+.buttonBox .btn a {
+  color: var(--white-color);
+}
+.progressBar {
+  width: 70%;
+  height: 4px;
+  background: #e8ebec;
+  border-radius: 5px;
+  position: relative;
+}
+.progress {
+  height: 100%;
+  background: #8bd281;
+  position: relative;
+  cursor: pointer;
+}
+.toolTip {
+  background: #264653;
+  color: var(--white-color);
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  position: absolute;
+  top: -45px;
+  width: 140px;
+  right: -60px;
+  opacity: 0;
+  transition: opacity 0.3s ease-in;
+  border-radius: 5px;
+}
+.progress:hover .toolTip {
+  opacity: 1;
+}
+.progress::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #8bd281;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+@media (max-width: 556px) {
+  .progressBox {
+    flex-direction: column;
+    padding-top: 4.5rem;
+  }
+  .progressBar {
+    order: -1;
+    width: 100%;
+  }
+}
